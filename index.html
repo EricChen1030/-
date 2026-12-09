@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>快煮鍋料理 Wiki</title>
+<style>
+:root{--bg:#071b18;--panel:#102d27;--card:#e8ecd9;--ink:#f6f0dd;--muted:#b9c7b9;--accent:#efb96f;--line:#426158}*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#071b18,#14352d);color:var(--ink);font-family:system-ui,"Noto Sans TC",sans-serif;line-height:1.7}main{max-width:1120px;margin:auto;padding:42px 24px 64px}header{display:flex;justify-content:space-between;gap:20px;align-items:end;border-bottom:1px solid var(--line);padding-bottom:24px}h1{font-size:clamp(30px,5vw,58px);line-height:1.15;margin:0;color:#fff8e9}h2{color:var(--accent);margin-top:0}.lead{color:var(--muted);font-size:18px;max-width:720px}.badge{border:1px solid var(--accent);color:var(--accent);padding:6px 12px;border-radius:99px;white-space:nowrap}.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0}.tabs button,.search{background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:10px 15px;border-radius:8px;cursor:pointer}.tabs button.active,.tabs button:hover{background:var(--accent);color:#17241e}.search{width:100%;font-size:16px;margin-bottom:24px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.card{background:rgba(232,236,217,.96);color:#172b25;border-radius:12px;padding:20px;min-height:210px;box-shadow:0 8px 22px #0002}.card h3{margin:0 0 5px;color:#173d31}.tag{font-size:13px;color:#8a5b27}.card p{margin:10px 0}.section{margin-top:38px}.story{border-left:4px solid var(--accent);padding:4px 0 4px 18px;color:var(--muted)}table{width:100%;border-collapse:collapse;background:#102d27;border-radius:12px;overflow:hidden}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}th{color:var(--accent)}footer{margin-top:42px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:18px}@media(max-width:650px){header{display:block}.badge{display:inline-block;margin-top:15px}}
+</style></head>
+<body><main>
+<header><div><div class="badge">LLM Wiki · 作業成果</div><h1>如何用快煮鍋<br>做出好吃多變的食物</h1><p class="lead">把一台小鍋子拆成「加熱方式 × 食材 × 調味」的知識網，探索從早餐到甜點的料理變化。</p></div></header>
+<section class="section"><input id="search" class="search" placeholder="搜尋料理、技巧或食材…"><div class="tabs" id="tabs"><button class="active" data-filter="全部">全部</button><button data-filter="主食">主食</button><button data-filter="湯品">湯品</button><button data-filter="火鍋">火鍋</button><button data-filter="早餐">早餐</button><button data-filter="甜點">甜點</button></div><div class="grid" id="cards"></div></section>
+<section class="section"><h2>從圖中讀出的兩個故事</h2><div class="story"><b>故事一｜一台鍋子如何變出不同料理？</b><br>水煮、燉煮、蒸煮與小火加熱，連到麵、湯、火鍋、蒸蛋和甜點。料理多樣性來自食材組合與調味方式。</div><div class="story"><b>故事二｜好吃與安全如何互相影響？</b><br>下鍋順序會同時影響口感與熟度；小火能做出濃湯，也能減少溢出與黏底風險。</div></section>
+<section class="section"><h2>Before / After</h2><table><tr><th>擴充前</th><th>擴充後</th></tr><tr><td>只想到泡麵與火鍋，分類和關係不清楚。</td><td>新增五個料理、三個技巧、來源與兩個可回答的問題，形成完整知識網。</td></tr></table></section>
+<footer>食品安全提醒：請依照快煮鍋說明書操作，避免乾燒、超量與無人看管；肉類與蛋類務必充分加熱。</footer>
+</main><script>
+const data=[
+{n:'番茄雞蛋麵',t:'主食',d:'番茄、雞蛋、麵條與青菜的快速組合。可加起司或辣油。'},
+{n:'奶油玉米濃湯',t:'湯品',d:'以玉米、牛奶與奶油做成的濃湯。可加入馬鈴薯增加稠度。'},
+{n:'韓式泡菜鍋',t:'火鍋',d:'泡菜、豆腐、肉片與菇類的燉煮料理。可加入冬粉或年糕。'},
+{n:'快煮鍋蒸蛋',t:'早餐',d:'蛋液隔水加熱，能變化成蝦仁蒸蛋或玉米蒸蛋。'},
+{n:'巧克力燕麥粥',t:'甜點',d:'燕麥、牛奶、可可與香蕉的小火料理，也可改成原味燕麥粥。'}];
+let filter='全部';const cards=document.querySelector('#cards');const search=document.querySelector('#search');function render(){let q=search.value.trim().toLowerCase();cards.innerHTML=data.filter(x=>(filter==='全部'||x.t===filter)&&(!q||(x.n+x.t+x.d).toLowerCase().includes(q))).map(x=>`<article class="card"><span class="tag">${x.t}</span><h3>${x.n}</h3><p>${x.d}</p><small>關聯：食材下鍋順序 · 調味變化 · 快煮鍋安全</small></article>`).join('')||'<p>找不到符合的節點。</p>'}document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()});search.oninput=render;render();
+</script></body></html>
